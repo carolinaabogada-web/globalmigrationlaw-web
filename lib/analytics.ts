@@ -1,3 +1,5 @@
+import { hasConsent } from './consent';
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -15,6 +17,9 @@ export type AnalyticsParams = Record<string, string | number | boolean>;
  */
 export function trackEvent(event: string, params?: AnalyticsParams) {
   if (typeof window === 'undefined') return;
+  // No analytics consent, no event: GTM may forward dataLayer events to
+  // other tools, so nothing is queued before the visitor opts in.
+  if (!hasConsent('analytics')) return;
 
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...params });

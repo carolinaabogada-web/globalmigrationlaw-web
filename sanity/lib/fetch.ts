@@ -5,6 +5,7 @@ import {
   specialtiesPageQuery,
   teamPageQuery,
   aboutPageQuery,
+  legalPageQuery,
 } from './queries';
 import type {
   SiteSettingsData,
@@ -12,6 +13,7 @@ import type {
   SpecialtiesPageData,
   TeamPageData,
   AboutPageData,
+  LegalPageData,
 } from './types';
 
 // revalidate: content changes in Sanity should show up within a minute
@@ -24,11 +26,14 @@ const REVALIDATE_SECONDS = 60;
  * (no project created) or is briefly unreachable, pages should render
  * their "configure this from /studio" empty state instead of a 500.
  */
-async function safeFetch<T>(query: string): Promise<T | null> {
+async function safeFetch<T>(
+  query: string,
+  params: Record<string, string> = {},
+): Promise<T | null> {
   try {
     return await client.fetch<T>(
       query,
-      {},
+      params,
       {
         next: { revalidate: REVALIDATE_SECONDS },
       },
@@ -57,4 +62,8 @@ export function getTeamPage() {
 
 export function getAboutPage() {
   return safeFetch<AboutPageData>(aboutPageQuery);
+}
+
+export function getLegalPage(slug: string) {
+  return safeFetch<LegalPageData>(legalPageQuery, { slug });
 }

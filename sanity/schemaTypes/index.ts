@@ -5,6 +5,9 @@ import localeText from './objects/localeText';
 import ctaBlock from './objects/ctaBlock';
 import seo from './objects/seo';
 import themeColors from './objects/themeColors';
+import legalTable from './objects/legalTable';
+import legalDynamic from './objects/legalDynamic';
+import legalBody from './objects/legalBody';
 
 import siteSettings from './documents/siteSettings';
 import homePage from './documents/homePage';
@@ -13,6 +16,7 @@ import specialtiesPage from './documents/specialtiesPage';
 import teamMember from './documents/teamMember';
 import teamPage from './documents/teamPage';
 import aboutPage from './documents/aboutPage';
+import legalPage from './documents/legalPage';
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -22,6 +26,9 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     ctaBlock,
     seo,
     themeColors,
+    legalTable,
+    legalDynamic,
+    legalBody,
     // singletons
     siteSettings,
     homePage,
@@ -31,5 +38,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     // collections
     specialty,
     teamMember,
+    // fixed legal pages (one document per slug)
+    legalPage,
   ],
 };
