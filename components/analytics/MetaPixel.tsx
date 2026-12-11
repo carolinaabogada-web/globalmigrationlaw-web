@@ -1,6 +1,10 @@
 import Script from "next/script";
 
-/** Meta Pixel — also serves as the Instagram ads pixel (same Meta Business asset). */
+/**
+ * Rendered only after advertising consent (components/consent/CookieConsent.tsx).
+ * No <noscript> fallback: without JS there is no way to ask for consent.
+ *
+ * Meta Pixel — also serves as the Instagram ads pixel (same Meta Business asset). */
 export function MetaPixel() {
   const id = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   if (!id) return null;
@@ -21,16 +25,6 @@ export function MetaPixel() {
           fbq('track', 'PageView');
         `}
       </Script>
-      <noscript>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          height="1"
-          width="1"
-          style={{ display: "none" }}
-          src={`https://www.facebook.com/tr?id=${id}&ev=PageView&noscript=1`}
-          alt=""
-        />
-      </noscript>
     </>
   );
 }

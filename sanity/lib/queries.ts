@@ -136,3 +136,12 @@ export const aboutPageQuery = groq`
     seo ${seo}
   }
 `;
+
+export const legalPageQuery = groq`
+  *[_type == "legalPage" && slug == $slug][0]{
+    title ${localeString},
+    description ${localeText},
+    updatedAt,
+    body { es, en, ar },
+  }
+`;

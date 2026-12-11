@@ -186,3 +186,15 @@ export interface AboutPageData {
   cta?: CtaBlockData;
   seo?: SeoData;
 }
+
+export interface LegalPageData {
+  title?: LocaleString;
+  description?: LocaleText;
+  /** YYYY-MM-DD */
+  updatedAt?: string;
+  body?: {
+    es?: import('@/lib/legal/portableText').LegalPtBlock[];
+    en?: import('@/lib/legal/portableText').LegalPtBlock[];
+    ar?: import('@/lib/legal/portableText').LegalPtBlock[];
+  };
+}

@@ -26,16 +26,6 @@ export function LinkedInInsightTag() {
           })(window.lintrk);
         `}
       </Script>
-      <noscript>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          height="1"
-          width="1"
-          style={{ display: "none" }}
-          alt=""
-          src={`https://px.ads.linkedin.com/collect/?pid=${partnerId}&fmt=gif`}
-        />
-      </noscript>
     </>
   );
 }
