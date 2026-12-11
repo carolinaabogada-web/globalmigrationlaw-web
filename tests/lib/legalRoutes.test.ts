@@ -12,7 +12,12 @@ describe('legal routes', () => {
     }
   });
 
-  it('has no one-segment catch-all that would turn unknown URLs into soft 404s', () => {
+  it('has no catch-all under [locale] that would turn unknown URLs into soft 404s', () => {
+    // Under [locale] the loading boundary streams first, so notFound()
+    // there answers 200. Unknown URLs must fall through to app/not-found.tsx.
     expect(existsSync(path.join(localeDir, '[legalSlug]'))).toBe(false);
+    expect(existsSync(path.join(localeDir, '[...rest]'))).toBe(false);
+    expect(existsSync(path.join(localeDir, 'not-found.tsx'))).toBe(false);
+    expect(existsSync(path.join(process.cwd(), 'app', 'not-found.tsx'))).toBe(true);
   });
 });
