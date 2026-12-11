@@ -10,13 +10,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFloat } from '@/components/layout/WhatsAppFloat';
 import { WelcomePopup } from '@/components/layout/WelcomePopup';
-import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
-import {
-  GoogleTagManagerScript,
-  GoogleTagManagerNoscript,
-} from '@/components/analytics/GoogleTagManager';
-import { MetaPixel } from '@/components/analytics/MetaPixel';
-import { LinkedInInsightTag } from '@/components/analytics/LinkedInInsightTag';
+import { CookieConsent } from '@/components/consent/CookieConsent';
 import { EventTracker } from '@/components/analytics/EventTracker';
 
 export function generateStaticParams() {
@@ -88,7 +82,6 @@ export default async function LocaleLayout({
       {themeStyle ? (
         <style dangerouslySetInnerHTML={{ __html: themeStyle }} />
       ) : null}
-      <GoogleTagManagerNoscript />
       <div className='flex min-h-screen flex-col bg-bg text-ink'>
         <Header
           locale={locale}
@@ -98,6 +91,7 @@ export default async function LocaleLayout({
         />
         <main className='flex-1'>{children}</main>
         <Footer
+          locale={locale}
           navItems={navItems}
           logoFooterUrl={urlForImage(settings?.logoFooter)?.width(680).url()}
           copyright={t(settings?.footerCopyright, locale)}
@@ -113,10 +107,8 @@ export default async function LocaleLayout({
         buttonText={t(settings?.popupButton, locale)}
         waLink={waLink}
       />
-      <GoogleAnalytics />
-      <GoogleTagManagerScript />
-      <MetaPixel />
-      <LinkedInInsightTag />
+      {/* Analytics/ad scripts load from here, only after consent. */}
+      <CookieConsent />
       <EventTracker />
     </NextIntlClientProvider>
   );

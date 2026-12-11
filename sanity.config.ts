@@ -13,7 +13,21 @@ export default defineConfig({
   title: studioTitle,
   projectId,
   dataset,
-  schema,
+  schema: {
+    types: schema.types,
+    templates: (prev) => [
+      ...prev,
+      // Used by the desk structure so a not-yet-created legal page opens
+      // with its fixed slug already filled in.
+      {
+        id: "legalPage-with-slug",
+        title: "Página legal",
+        schemaType: "legalPage",
+        parameters: [{ name: "slug", type: "string" }],
+        value: (params: { slug: string }) => ({ slug: params.slug }),
+      },
+    ],
+  },
   plugins: [
     structureTool({ structure }),
     // Vision lets an admin run raw GROQ queries — handy for debugging,

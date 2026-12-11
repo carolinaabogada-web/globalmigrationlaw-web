@@ -25,6 +25,27 @@ describe('Footer', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
+  it('shows the company data and links to the four legal pages', () => {
+    render(<Footer navItems={navItems} />);
+    expect(screen.getByText('Global Migration Law, S.L.')).toBeInTheDocument();
+    expect(screen.getByText(/CIF B05838545/)).toBeInTheDocument();
+    for (const [name, href] of [
+      ['Aviso legal', '/aviso-legal'],
+      ['Términos y condiciones', '/terminos-y-condiciones'],
+      ['Política de privacidad', '/politica-de-privacidad'],
+      ['Política de cookies', '/politica-de-cookies'],
+    ]) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    }
+    expect(screen.getByRole('button', { name: 'Configurar cookies' })).toBeInTheDocument();
+  });
+
+  it('translates the legal links', () => {
+    render(<Footer locale='en' navItems={navItems} />);
+    expect(screen.getByRole('link', { name: 'Legal notice' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Cookie settings' })).toBeInTheDocument();
+  });
+
   it('renders copyright and tagline text', () => {
     render(<Footer navItems={navItems} copyright="© 2026" tagline="Tagline" />);
     expect(screen.getByText('© 2026')).toBeInTheDocument();

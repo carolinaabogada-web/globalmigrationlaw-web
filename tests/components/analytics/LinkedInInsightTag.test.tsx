@@ -9,15 +9,13 @@ describe('LinkedInInsightTag', () => {
     expect(html).toBe('');
   });
 
-  it('renders the init scripts and the noscript pixel with the partner id', () => {
+  it('renders the init scripts with the partner id and no noscript pixel', () => {
     // Rendered via renderToStaticMarkup (SSR-style) because React strips
     // <noscript> children on a client render.
     vi.stubEnv('NEXT_PUBLIC_LINKEDIN_PARTNER_ID', '123456');
     const html = renderToStaticMarkup(<LinkedInInsightTag />);
 
     expect(html).toContain('_linkedin_partner_id = &quot;123456&quot;');
-    expect(html).toContain(
-      'src="https://px.ads.linkedin.com/collect/?pid=123456&amp;fmt=gif"',
-    );
+    expect(html).not.toContain('<noscript>');
   });
 });
