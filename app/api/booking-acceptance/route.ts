@@ -2,19 +2,21 @@ import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import {
   acceptedTexts,
-  clientEmail,
   firmEmail,
   priceText,
   saveAcceptance,
   tooManyAcceptances,
   type BookingAcceptance,
 } from '@/lib/bookingAcceptance';
+import { clientEmail } from '@/lib/bookingClientEmail';
 import { COMPANY } from '@/lib/company';
 import { getNotificationEmail, getSenderEmail } from '@/lib/email';
 import { getLegalPageContent } from '@/lib/legal/page';
 import { legalToHtml, legalToText } from '@/lib/legal/render';
 import { getResendClient } from '@/lib/resend';
 import { bookingAcceptanceSchema } from '@/lib/validations/bookingAcceptance';
+import { getSiteSettings } from '@/sanity/lib/fetch';
+import { urlForImage } from '@/sanity/lib/image';
 
 const fail = (error: string, status: number) =>
   NextResponse.json({ ok: false, error }, { status });
@@ -62,10 +64,11 @@ export async function POST(request: Request) {
     console.error('[booking-acceptance] rate check failed', error);
   }
 
-  const [terms, privacy, notificationEmail] = await Promise.all([
+  const [terms, privacy, notificationEmail, settings] = await Promise.all([
     getLegalPageContent('terminos-y-condiciones', locale),
     getLegalPageContent('politica-de-privacidad', locale),
     getNotificationEmail(),
+    getSiteSettings().catch(() => null),
   ]);
 
   const record: BookingAcceptance = {
@@ -95,12 +98,15 @@ export async function POST(request: Request) {
     console.error('[booking-acceptance] record not saved', error);
   }
 
+  // Opaque background: the logo is navy and would vanish in a dark-mode inbox.
+  const logoUrl = urlForImage(settings?.logoFooter)?.width(440).bg('fbfaf8').format('jpg').url();
+
   const [firm, client] = await Promise.allSettled([
     send({ to: notificationEmail, replyTo: email, ...firmEmail(record, saved) }),
     send({
       to: email,
       replyTo: COMPANY.email,
-      ...clientEmail(record, legalToHtml(terms.body, terms.contentLocale)),
+      ...clientEmail(record, legalToHtml(terms.body, terms.contentLocale), logoUrl),
     }),
   ]);
   if (firm.status === 'rejected') console.error('[booking-acceptance] firm email failed', firm.reason);

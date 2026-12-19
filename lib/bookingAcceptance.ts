@@ -2,7 +2,6 @@ import type { Locale } from '@/i18n/routing';
 import { BOOKING_STRINGS } from '@/components/booking/strings';
 import { CONSULTATION_PRICE } from '@/lib/booking';
 import { checkboxText } from '@/lib/checkboxText';
-import { COMPANY } from '@/lib/company';
 import { escapeHtml } from '@/lib/email';
 import { getWriteClient } from '@/sanity/lib/writeClient';
 
@@ -92,90 +91,8 @@ export function firmEmail(r: BookingAcceptance, saved: boolean) {
   };
 }
 
-const CLIENT_EMAIL: Record<
-  Locale,
-  {
-    subject: string;
-    intro: string;
-    notBooking: string;
-    date: string;
-    service: string;
-    serviceValue: string;
-    price: string;
-    accepted: string;
-    terms: string;
-    reference: string;
-    contact: string;
-  }
-> = {
-  es: {
-    subject: 'Copia de las condiciones que has aceptado | Global Migration Law',
-    intro: 'Esta es la copia de las condiciones que has aceptado para tu consulta. Guárdala.',
-    notBooking:
-      'Este correo no confirma la cita: la confirmación te llegará cuando elijas la hora y pagues en la agenda.',
-    date: 'Fecha y hora (Madrid)',
-    service: 'Servicio',
-    serviceValue: 'Consulta jurídica de 30 minutos por videollamada',
-    price: 'Precio',
-    accepted: 'Has aceptado',
-    terms: 'Términos y condiciones aceptados',
-    reference: 'Referencia',
-    contact: 'Si no has sido tú o tienes alguna duda, escríbenos a',
-  },
-  en: {
-    subject: 'Copy of the conditions you accepted | Global Migration Law',
-    intro: 'This is a copy of the conditions you accepted for your consultation. Please keep it.',
-    notBooking:
-      'This email does not confirm the appointment: you will receive the confirmation once you choose a time and pay in the calendar.',
-    date: 'Date and time (Madrid)',
-    service: 'Service',
-    serviceValue: '30-minute legal consultation by video call',
-    price: 'Price',
-    accepted: 'You accepted',
-    terms: 'Terms and conditions accepted',
-    reference: 'Reference',
-    contact: 'If this wasn’t you or you have any questions, write to us at',
-  },
-  ar: {
-    subject: 'نسخة من الشروط التي قبلتها | Global Migration Law',
-    intro: 'هذه نسخة من الشروط التي قبلتها من أجل استشارتك. يُرجى الاحتفاظ بها.',
-    notBooking: 'هذه الرسالة لا تؤكد الموعد: ستتلقى التأكيد بعد اختيار الساعة والدفع في جدول المواعيد.',
-    date: 'التاريخ والساعة (مدريد)',
-    service: 'الخدمة',
-    serviceValue: 'استشارة قانونية لمدة 30 دقيقة عبر مكالمة فيديو',
-    price: 'السعر',
-    accepted: 'لقد قبلت',
-    terms: 'الشروط والأحكام المقبولة',
-    reference: 'المرجع',
-    contact: 'إذا لم تكن أنت من قام بذلك أو كان لديك أي سؤال، راسلنا على',
-  },
-};
-
-/** Copy for the client. Carries the full terms, not just a link, so it can be kept as proof. */
-export function clientEmail(r: BookingAcceptance, termsHtml: string) {
-  const s = CLIENT_EMAIL[r.locale];
-  return {
-    subject: s.subject,
-    html: `
-    <div dir="${r.locale === 'ar' ? 'rtl' : 'ltr'}" style="${WRAPPER}">
-      <p>${s.intro}</p>
-      <p><strong>${s.notBooking}</strong></p>
-      ${row(s.date, formatAcceptanceDate(r.acceptedAt, r.locale))}
-      ${row(s.service, s.serviceValue)}
-      ${row(s.price, r.price)}
-      <p><strong>${s.accepted}:</strong></p>
-      <ul><li>${escapeHtml(r.acceptedTerms)}</li><li>${escapeHtml(r.acceptedWithdrawal)}</li></ul>
-      ${row(s.reference, r._id)}
-      <p>${s.contact} <a href="mailto:${COMPANY.email}">${COMPANY.email}</a>.</p>
-      <hr>
-      <h2>${s.terms} (${r.termsVersion})</h2>
-      ${termsHtml}
-    </div>`,
-  };
-}
-
 export function priceText(locale: Locale) {
   const { base, vat, total } = CONSULTATION_PRICE[locale];
   const s = BOOKING_STRINGS[locale];
-  return `${total} (${base} + ${vat} ${s.priceVat})`;
+  return `${total} · ${s.vatNote} (${base} + ${vat})`;
 }

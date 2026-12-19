@@ -87,6 +87,9 @@ describe('POST /api/booking-acceptance', () => {
     expect(client.html).toContain('no confirma la cita');
     expect(client.html).toContain('Modelo de formulario de desistimiento');
     expect(client.html).not.toContain('203.0.113.7');
+    expect(client.html).toContain('carolina-diaz-c?email=ana%40example.com');
+    // Every tag of the terms carries its style: email clients drop <style>.
+    expect(client.html).not.toMatch(/<(h3|li|blockquote)>/);
   });
 
   it.each([
@@ -97,6 +100,17 @@ describe('POST /api/booking-acceptance', () => {
     expect(mailTo('ana@example.com').subject).toContain(subject);
     expect(mailTo('ana@example.com').html).toContain(dir);
     expect(mailTo('despacho@example.com').subject).toContain('Condiciones aceptadas');
+  });
+
+  it('shows the logo from Sanity, or the name when there is none', async () => {
+    await post(body());
+    expect(mailTo('ana@example.com').html).not.toContain('<img');
+    send.mockClear();
+    vi.mocked(getSiteSettings).mockResolvedValue({
+      logoFooter: { _type: 'image', asset: { _type: 'reference', _ref: 'image-abc123-2587x773-png' } },
+    } as never);
+    await post(body());
+    expect(mailTo('ana@example.com').html).toMatch(/<img src="https:\/\/cdn\.sanity\.io[^"]+w=440/);
   });
 
   it('warns the firm when the record could not be saved', async () => {
