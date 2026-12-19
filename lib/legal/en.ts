@@ -98,7 +98,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: '2. Service contracted' },
       {
         type: 'p',
-        text: 'Through the website you book and pay for a 30-minute legal consultation on immigration or nationality, by video call. The consultation does not include handling applications; if this is needed, a separate quote (engagement letter) will be sent.',
+        text: 'Through the website you book and pay for a 60-minute legal consultation on immigration or nationality, by video call. The consultation does not include handling applications; if this is needed, a separate quote (engagement letter) will be sent.',
       },
       { type: 'h2', text: '3. Price and payment' },
       {
