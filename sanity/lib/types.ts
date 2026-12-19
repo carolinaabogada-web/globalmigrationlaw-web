@@ -113,6 +113,14 @@ export interface HomePageData {
   testimonialsTitle?: LocaleString;
   testimonialsTrustpilotLabel?: LocaleString;
   testimonials?: TestimonialData[];
+  bookingKicker?: LocaleString;
+  bookingTitle?: LocaleString;
+  bookingBody?: LocaleText;
+  bookingBadges?: LocaleString[];
+  bookingIncludesTitle?: LocaleString;
+  bookingIncludes?: LocaleString[];
+  bookingBeforeTitle?: LocaleString;
+  bookingBeforeBody?: LocaleText;
   faqKicker?: LocaleString;
   faqTitle?: LocaleString;
   faqItems?: FaqItemData[];

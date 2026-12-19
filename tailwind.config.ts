@@ -15,6 +15,7 @@ const config: Config = {
         "primary-dark": "var(--color-primary-dark)",
         accent: "var(--color-accent)",
         "accent-soft": "var(--color-accent-soft)",
+        cta: "#B08D45",
         bg: "var(--color-bg)",
         "bg-alt": "var(--color-bg-alt)",
         "card-bg": "var(--color-card-bg)",

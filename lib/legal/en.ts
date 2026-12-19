@@ -27,8 +27,6 @@ export const strings: LegalStrings = {
       ['NEXT_LOCALE', 'Own', 'Technical: remember the chosen language (ES/EN/AR)', 'Session', 'No'],
       ['gml_consent', 'Own', 'Technical: store your cookie choice', '12 months', 'No'],
       ['dcml_popup_shown (session storage)', 'Own', 'Technical: avoid repeating the welcome message during the same visit', 'Session', 'No'],
-      ['Calendly cookies', 'Calendly LLC', 'Technical, to book the appointment', 'As set by Calendly', 'No'],
-      ['Redsys cookies', 'Redsys / BBVA', 'Technical, for secure payment', 'Session', 'No'],
       ['_ga, _ga_<ID>', 'Google Analytics (Google Ireland Ltd.)', 'Analytics: visit statistics', '24 months', 'Yes'],
       ['_fbp', 'Meta Platforms Ireland Ltd.', 'Advertising: measure and show ads', '3 months', 'Yes'],
       ['li_sugr, bcookie, lidc, UserMatchHistory, AnalyticsSyncHistory', 'LinkedIn Ireland Unlimited Co.', 'Advertising: measure LinkedIn campaigns', '1 day to 12 months', 'Yes'],
@@ -77,7 +75,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: 'Liability and links' },
       {
         type: 'p',
-        text: 'The owner is not liable for damage caused by improper use of the website or for the content of linked third-party sites (for example WhatsApp, Calendly or Trustpilot).',
+        text: 'The owner is not liable for damage caused by improper use of the website or for the content of linked third-party sites (for example WhatsApp, HubSpot, Stripe or Trustpilot).',
       },
       { type: 'h2', text: 'Governing law and jurisdiction' },
       {
@@ -100,14 +98,14 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: '2. Service contracted' },
       {
         type: 'p',
-        text: 'Through the website you book and pay for a 30-minute legal consultation on immigration or nationality, by video call, phone or in person. The consultation does not include handling applications; if this is needed, a separate quote (engagement letter) will be sent.',
+        text: 'Through the website you book and pay for a 30-minute legal consultation on immigration or nationality, by video call. The consultation does not include handling applications; if this is needed, a separate quote (engagement letter) will be sent.',
       },
       { type: 'h2', text: '3. Price and payment' },
       {
         type: 'ul',
         items: [
-          'Consultation price: €75 + 21% VAT (€15.75), **total €90.75**.',
-          'Payment is made by card at the time of booking, through BBVA’s secure payment gateway (Redsys). The firm never sees or stores your card details.',
+          'Consultation price: **€100, VAT included** (€82.64 + €17.36 VAT at 21%).',
+          'Payment is made by card or Google Pay at the time of booking, through HubSpot and Stripe. The firm never sees or stores your card details.',
           'After payment you will receive the appointment confirmation and the invoice by email.',
         ],
       },
@@ -115,7 +113,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       {
         type: 'ul',
         items: [
-          `You can change or cancel the appointment free of charge up to 24 hours before, from the link in the confirmation email or by writing to ${email}.`,
+          `You can change or cancel the appointment free of charge up to 24 hours before, by writing to ${email} or calling ${C.phone}.`,
           'If you cancel at least 24 hours in advance, we will refund 100% of the amount.',
           'If you cancel with less notice or do not attend, there will be no refund, although we may offer you a new date if there is a justified reason.',
           'If the firm has to cancel the appointment, we will offer you another date or a full refund, at your choice.',
@@ -124,7 +122,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: '5. Refunds' },
       {
         type: 'p',
-        text: 'Refunds are made to the same card used for payment, within a maximum of 14 calendar days from the date the cancellation is accepted. The time it takes for the money to appear in your account depends on your bank.',
+        text: 'Refunds are made to the same payment method you used, within a maximum of 14 calendar days from the date the cancellation is accepted. The time it takes for the money to appear in your account depends on your bank.',
       },
       { type: 'h2', text: '6. Right of withdrawal' },
       {
@@ -172,9 +170,15 @@ export const docs: Record<LegalSlug, LegalDoc> = {
           ],
           [
             'Managing the booking and payment of the consultation',
-            'Name, email, phone, appointment details, proof of payment',
+            'Name, email, any comments you add, appointment details, proof of payment',
             'Performance of the contract (art. 6.1.b)',
             'For the duration of the relationship and the legal periods',
+          ],
+          [
+            'Keeping proof of the conditions you accept when booking',
+            'Email, date and time, accepted texts, language, page, IP address and browser',
+            'Legal obligation (art. 6.1.c) and legitimate interest in proving acceptance (art. 6.1.f)',
+            '5 years, for possible claims',
           ],
           [
             'Providing the legal service',
@@ -205,13 +209,13 @@ export const docs: Record<LegalSlug, LegalDoc> = {
         type: 'ul',
         items: [
           'Public authorities (Immigration Offices, Ministry of Justice, consulates) when necessary for your application.',
-          'Providers who help us, under a data processing agreement: web hosting (Vercel Inc.), delivery of contact form messages (Resend), Calendly (bookings), BBVA/Redsys (payments), Google (email), WhatsApp/Meta (messaging) and our accounting firm.',
+          'Providers who help us, under a data processing agreement: web hosting (Vercel Inc.), delivery of the website’s emails (Resend), website content and record of acceptances (Sanity), HubSpot (bookings and client management), Stripe (payments), Google (email, calendar and video calls), WhatsApp/Meta (messaging) and our accounting firm.',
           'Only if you accept the corresponding cookies: Google (Google Analytics and Google Tag Manager, analytics), Meta (Meta Pixel, advertising) and LinkedIn (LinkedIn Insight Tag, advertising).',
         ],
       },
       {
         type: 'p',
-        text: 'Some of these providers (Vercel, Resend, Calendly, Google, Meta and LinkedIn) may process data in the USA, under the EU-US Data Privacy Framework or the European Commission’s standard contractual clauses.',
+        text: 'Some of these providers (Vercel, Resend, Sanity, HubSpot, Stripe, Google, Meta and LinkedIn) may process data in the USA, under the EU-US Data Privacy Framework or the European Commission’s standard contractual clauses.',
       },
       { type: 'h2', text: 'Your rights' },
       {
@@ -254,7 +258,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: 'International transfers' },
       {
         type: 'p',
-        text: 'Some providers (Google, Meta, LinkedIn, Calendly) may process data in the USA. More information in our [Privacy policy](/politica-de-privacidad).',
+        text: 'Some providers (Google, Meta, LinkedIn) may process data in the USA. More information in our [Privacy policy](/politica-de-privacidad).',
       },
     ],
   },

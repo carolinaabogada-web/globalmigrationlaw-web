@@ -9,6 +9,7 @@ export default defineType({
   groups: [
     { name: 'hero', title: 'Portada' },
     { name: 'lawyer', title: 'Tu abogada' },
+    { name: 'booking', title: 'Reserva' },
     { name: 'services', title: 'Servicios' },
     { name: 'why', title: 'Por qué elegirnos' },
     { name: 'testimonials', title: 'Testimonios' },
@@ -222,6 +223,62 @@ export default defineType({
           },
         }),
       ],
+    }),
+
+    // --- Booking ---
+    defineField({
+      name: 'bookingKicker',
+      title: 'Etiqueta pequeña',
+      description:
+        'Esta sección también es la página /reservar-consulta. El precio, las dos casillas y el botón no se editan aquí: el cobro se configura en HubSpot y las casillas son texto legal.',
+      type: 'localeString',
+      group: 'booking',
+    }),
+    defineField({
+      name: 'bookingTitle',
+      title: 'Título',
+      type: 'localeString',
+      group: 'booking',
+    }),
+    defineField({
+      name: 'bookingBody',
+      title: 'Texto',
+      type: 'localeText',
+      group: 'booking',
+    }),
+    defineField({
+      name: 'bookingBadges',
+      title: 'Etiquetas bajo el texto',
+      description:
+        'Ejemplo: 30 minutos',
+      type: 'array',
+      of: [defineArrayMember({ type: 'localeString' })],
+      group: 'booking',
+    }),
+    defineField({
+      name: 'bookingIncludesTitle',
+      title: "Título de la tarjeta 'Qué incluye'",
+      type: 'localeString',
+      group: 'booking',
+    }),
+    defineField({
+      name: 'bookingIncludes',
+      title: 'Qué incluye',
+      type: 'array',
+      of: [defineArrayMember({ type: 'localeString' })],
+      group: 'booking',
+    }),
+    defineField({
+      name: 'bookingBeforeTitle',
+      title: "Título de la tarjeta 'Antes de reservar'",
+      type: 'localeString',
+      group: 'booking',
+    }),
+    defineField({
+      name: 'bookingBeforeBody',
+      title: "Texto de la tarjeta 'Antes de reservar'",
+      type: 'localeText',
+      group: 'booking',
     }),
 
     // --- FAQ ---

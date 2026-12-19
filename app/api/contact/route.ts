@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server';
 import { contactSchema } from '@/lib/validations/contact';
 import { getResendClient } from '@/lib/resend';
-import { getSiteSettings } from '@/sanity/lib/fetch';
-
-const FALLBACK_NOTIFICATION_EMAIL = 'carolina.abogada@globalmigrationlaw.es';
+import { escapeHtml, getNotificationEmail, getSenderEmail } from '@/lib/email';
 
 const EMAIL_SUBJECT: Record<'es' | 'en' | 'ar', (name: string) => string> = {
   es: (name) => `Nueva consulta de ${name} — Global Migration Law`,
@@ -41,14 +39,6 @@ function buildEmailHtml(data: {
   `;
 }
 
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -70,26 +60,11 @@ export async function POST(request: Request) {
 
   const { name, email, phone, message, locale } = parsed.data;
 
-  let notificationEmail = FALLBACK_NOTIFICATION_EMAIL;
-  try {
-    const settings = await getSiteSettings();
-    if (settings?.notificationEmail) {
-      notificationEmail = settings.notificationEmail;
-    }
-  } catch {
-    // Sanity not configured yet — fall back to the hardcoded address.
-  }
-  if (process.env.CONTACT_TO_EMAIL) {
-    notificationEmail = process.env.CONTACT_TO_EMAIL;
-  }
-
   try {
     const resend = getResendClient();
     const { error } = await resend.emails.send({
-      from:
-        process.env.CONTACT_FROM_EMAIL ||
-        'Global Migration Law <onboarding@resend.dev>',
-      to: notificationEmail,
+      from: getSenderEmail(),
+      to: await getNotificationEmail(),
       replyTo: email,
       subject: EMAIL_SUBJECT[locale](name),
       html: buildEmailHtml({ name, email, phone, message, locale }),

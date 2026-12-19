@@ -4,6 +4,8 @@ import type { Locale } from '@/i18n/routing';
 import { getSiteSettings } from '@/sanity/lib/fetch';
 import { urlForImage } from '@/sanity/lib/image';
 import { t, buildWhatsAppLink } from '@/lib/utils';
+import { BOOKING_PATH } from '@/lib/booking';
+import { BOOKING_STRINGS } from '@/components/booking/strings';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFloat } from '@/components/layout/WhatsAppFloat';
@@ -73,7 +75,7 @@ export async function SiteShell({
         <main className='flex-1'>{children}</main>
         <Footer
           locale={locale}
-          navItems={navItems}
+          navItems={[...navItems, { href: BOOKING_PATH, label: BOOKING_STRINGS[locale].navLabel }]}
           logoFooterUrl={urlForImage(settings?.logoFooter)?.width(680).url()}
           copyright={t(settings?.footerCopyright, locale)}
           tagline={t(settings?.footerTagline, locale)}
