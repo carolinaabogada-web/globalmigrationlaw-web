@@ -13,7 +13,7 @@ export {
 } from './types';
 
 /** Date of the code (fallback/seed) texts; Sanity's updatedAt wins. */
-export const LEGAL_UPDATED = '2026-12-11';
+export const LEGAL_UPDATED = '2026-12-19';
 
 const CONTENT: Record<Locale, { docs: Record<LegalSlug, LegalDoc>; strings: LegalStrings }> = {
   es,

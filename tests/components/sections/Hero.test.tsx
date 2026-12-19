@@ -6,6 +6,7 @@ describe('Hero', () => {
   it('renders the headline, subtitle and CTA links', () => {
     render(
       <Hero
+        locale="es"
         kicker="Kicker"
         headline="Headline"
         subtitle="Subtitle"
@@ -41,17 +42,20 @@ describe('Hero', () => {
   });
 
   it('renders the background image when imageUrl is given', () => {
-    render(<Hero waLink="https://wa.me/123" credentials={[]} imageUrl="/hero.jpg" />);
+    render(<Hero locale="es" waLink="https://wa.me/123" credentials={[]} imageUrl="/hero.jpg" />);
     expect(screen.getByAltText('Spanish passport and flag')).toHaveAttribute('src', '/hero.jpg');
   });
 
   it('renders no image when imageUrl is missing', () => {
-    render(<Hero waLink="https://wa.me/123" credentials={[]} />);
+    render(<Hero locale="es" waLink="https://wa.me/123" credentials={[]} />);
     expect(screen.queryByAltText('Spanish passport and flag')).not.toBeInTheDocument();
   });
 
-  it('omits CTAs and credentials block when not provided', () => {
-    render(<Hero waLink="https://wa.me/123" credentials={[]} />);
-    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  it('shows only the booking button when no other CTA is provided', () => {
+    render(<Hero locale="es" waLink="https://wa.me/123" credentials={[]} />);
+    const [booking, ...others] = screen.getAllByRole('link');
+    expect(booking).toHaveTextContent('Reservar consulta');
+    expect(booking).toHaveAttribute('href', '#reservar');
+    expect(others).toHaveLength(0);
   });
 });

@@ -73,4 +73,13 @@ export const structure: StructureResolver = (S) =>
               ),
             ),
         ),
+      S.divider(),
+      S.listItem()
+        .id('bookingAcceptance')
+        .title('✅ Condiciones aceptadas')
+        .child(
+          S.documentTypeList('bookingAcceptance')
+            .title('Condiciones aceptadas')
+            .defaultOrdering([{ field: 'acceptedAt', direction: 'desc' }]),
+        ),
     ]);

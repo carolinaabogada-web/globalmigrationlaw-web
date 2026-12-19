@@ -5,7 +5,13 @@ const TOKEN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
 const LINK_CLASS = 'text-primary underline underline-offset-2 hover:text-accent';
 
 /** Renders the legal texts' inline markup: **bold** and [label](href). */
-export function InlineText({ text }: { text: string }) {
+export function InlineText({
+  text,
+  linkClassName = LINK_CLASS,
+}: {
+  text: string;
+  linkClassName?: string;
+}) {
   const parts: React.ReactNode[] = [];
   let last = 0;
 
@@ -18,7 +24,7 @@ export function InlineText({ text }: { text: string }) {
       parts.push(<strong className='font-semibold text-ink'>{bold}</strong>);
     } else if (href.startsWith('/')) {
       parts.push(
-        <Link href={href} className={LINK_CLASS}>
+        <Link href={href} className={linkClassName}>
           {label}
         </Link>,
       );
@@ -31,7 +37,7 @@ export function InlineText({ text }: { text: string }) {
           <a
             href={href}
             dir='ltr'
-            className={LINK_CLASS}
+            className={linkClassName}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
             {label}

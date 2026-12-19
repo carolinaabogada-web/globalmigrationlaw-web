@@ -1,7 +1,7 @@
 import type { Locale } from '@/i18n/routing';
 import { getLegalPage } from '@/sanity/lib/fetch';
 import { t } from '@/lib/utils';
-import { formatLegalDate, getLegalDoc, type LegalSlug } from './index';
+import { LEGAL_UPDATED, formatLegalDate, getLegalDoc, type LegalSlug } from './index';
 import { docToPortableText, type LegalPtBlock } from './portableText';
 
 export interface LegalPageContent {
@@ -11,6 +11,8 @@ export interface LegalPageContent {
   /** Language the body is actually in (EN/AR fall back to ES when empty). */
   contentLocale: Locale;
   updatedDate: string;
+  /** Same date as YYYY-MM-DD, to tell which text was in force. */
+  version: string;
 }
 
 /**
@@ -33,6 +35,7 @@ export async function getLegalPageContent(
       body: page.body[contentLocale] ?? [],
       contentLocale,
       updatedDate: formatLegalDate(locale, page.updatedAt),
+      version: page.updatedAt ?? LEGAL_UPDATED,
     };
   }
 
@@ -43,5 +46,6 @@ export async function getLegalPageContent(
     body: docToPortableText(doc),
     contentLocale: locale,
     updatedDate: formatLegalDate(locale),
+    version: LEGAL_UPDATED,
   };
 }

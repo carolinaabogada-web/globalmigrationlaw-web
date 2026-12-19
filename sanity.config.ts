@@ -28,6 +28,13 @@ export default defineConfig({
       },
     ],
   },
+  document: {
+    // Acceptance records are proof: the site writes them, nobody edits them.
+    actions: (prev, { schemaType }) =>
+      schemaType === "bookingAcceptance" ? prev.filter(({ action }) => action === "delete") : prev,
+    newDocumentOptions: (prev) =>
+      prev.filter(({ templateId }) => templateId !== "bookingAcceptance"),
+  },
   plugins: [
     structureTool({ structure }),
     // Vision lets an admin run raw GROQ queries — handy for debugging,

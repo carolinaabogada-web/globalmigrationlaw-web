@@ -17,6 +17,7 @@ import teamMember from './documents/teamMember';
 import teamPage from './documents/teamPage';
 import aboutPage from './documents/aboutPage';
 import legalPage from './documents/legalPage';
+import bookingAcceptance from './documents/bookingAcceptance';
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -40,5 +41,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     teamMember,
     // fixed legal pages (one document per slug)
     legalPage,
+    // written by the site, read-only in the studio
+    bookingAcceptance,
   ],
 };

@@ -57,6 +57,9 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 
 vi.mock('next/navigation', () => ({
+  notFound: vi.fn(() => {
+    throw new Error('NEXT_NOT_FOUND');
+  }),
   useParams: vi.fn(() => ({})),
   usePathname: vi.fn(() => '/'),
   useRouter: vi.fn(() => ({

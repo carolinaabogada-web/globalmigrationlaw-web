@@ -58,4 +58,31 @@ describe('Header', () => {
 
     expect(screen.getByRole('button', { name: 'menu' })).toHaveAttribute('aria-expanded', 'false');
   });
+
+  it('shows the booking button in the bar and in the mobile menu, which it closes', async () => {
+    vi.mocked(usePathname).mockReturnValue('/especialidades');
+    const user = userEvent.setup();
+    render(<Header locale="es" navItems={navItems} />);
+    expect(screen.getAllByRole('link', { name: 'Reservar consulta' })).toHaveLength(1);
+
+    await user.click(screen.getByRole('button', { name: 'menu' }));
+    const links = screen.getAllByRole('link', { name: 'Reservar consulta' });
+    expect(links).toHaveLength(2);
+    links.forEach((link) => expect(link).toHaveAttribute('href', '/reservar-consulta'));
+
+    await user.click(links[1]);
+    expect(screen.getByRole('button', { name: 'menu' })).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('puts booking first: before the languages, and at the top of the mobile menu', async () => {
+    const user = userEvent.setup();
+    render(<Header locale="es" navItems={navItems} />);
+    await user.click(screen.getByRole('button', { name: 'menu' }));
+    const [bar, menu] = screen.getAllByRole('link', { name: 'Reservar consulta' });
+    const follows = (a: Element, b: Element) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(follows(bar, screen.getByRole('button', { name: /^es$/i }))).toBe(true);
+    const inicio = screen.getAllByRole('link', { name: 'Inicio' });
+    expect(follows(menu, inicio[inicio.length - 1])).toBe(true);
+  });
 });

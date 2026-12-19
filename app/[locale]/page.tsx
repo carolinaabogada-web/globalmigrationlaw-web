@@ -1,16 +1,19 @@
 import type { Metadata } from 'next';
 import NextLink from 'next/link';
+import { notFound } from 'next/navigation';
 import { getHomePage, getSiteSettings } from '@/sanity/lib/fetch';
 import { urlForImage } from '@/sanity/lib/image';
 import { t, buildWhatsAppLink } from '@/lib/utils';
-import type { Locale } from '@/i18n/routing';
+import { routing, type Locale } from '@/i18n/routing';
 import { pageAlternates } from '@/lib/seo';
+import { getBookingTexts } from '@/lib/bookingTexts';
 import { specialtyIcons } from '@/components/icons/SpecialtyIcons';
 import { Hero } from '@/components/sections/Hero';
 import { LawyerIntro } from '@/components/sections/LawyerIntro';
 import { ServicesGrid } from '@/components/sections/ServicesGrid';
 import { WhyChooseUs } from '@/components/sections/WhyChooseUs';
 import { Testimonials } from '@/components/sections/Testimonials';
+import { BookingSection } from '@/components/sections/BookingSection';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ContactSection } from '@/components/sections/ContactSection';
 
@@ -38,6 +41,8 @@ export default async function HomePage({
   params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
+  // Files that don't exist (/favicon.ico, /foo.png) skip the middleware and land here as a "locale".
+  if (!routing.locales.includes(locale)) notFound();
   const [home, settings] = await Promise.all([
     getHomePage(),
     getSiteSettings(),
@@ -75,6 +80,7 @@ export default async function HomePage({
   return (
     <>
       <Hero
+        locale={locale}
         kicker={t(home.heroKicker, locale)}
         headline={t(home.heroHeadline, locale)}
         subtitle={t(home.heroSubtitle, locale)}
@@ -95,6 +101,8 @@ export default async function HomePage({
         ctaLabel={t(home.lawyerCta, locale)}
         photoUrl={lawyerPhotoUrl}
       />
+
+      <BookingSection locale={locale} texts={getBookingTexts(home, locale)} />
 
       <ServicesGrid
         kicker={t(home.servicesKicker, locale)}

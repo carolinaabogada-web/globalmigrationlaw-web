@@ -33,8 +33,6 @@ export const strings: LegalStrings = {
       ['NEXT_LOCALE', 'Propia', 'Técnica: recordar el idioma elegido (ES/EN/AR)', 'Sesión', 'No'],
       ['gml_consent', 'Propia', 'Técnica: guardar tu elección sobre cookies', '12 meses', 'No'],
       ['dcml_popup_shown (almacenamiento de sesión)', 'Propia', 'Técnica: no repetir el aviso de bienvenida en la misma visita', 'Sesión', 'No'],
-      ['Cookies de Calendly', 'Calendly LLC', 'Técnicas para reservar la cita', 'Según Calendly', 'No'],
-      ['Cookies de Redsys', 'Redsys / BBVA', 'Técnicas para el pago seguro', 'Sesión', 'No'],
       ['_ga, _ga_<ID>', 'Google Analytics (Google Ireland Ltd.)', 'Analítica: estadísticas de visitas', '24 meses', 'Sí'],
       ['_fbp', 'Meta Platforms Ireland Ltd.', 'Publicidad: medir y mostrar anuncios', '3 meses', 'Sí'],
       ['li_sugr, bcookie, lidc, UserMatchHistory, AnalyticsSyncHistory', 'LinkedIn Ireland Unlimited Co.', 'Publicidad: medir campañas de LinkedIn', 'De 1 día a 12 meses', 'Sí'],
@@ -81,7 +79,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: 'Responsabilidad y enlaces' },
       {
         type: 'p',
-        text: 'El titular no responde de los daños causados por un uso indebido de la web ni de los contenidos de sitios de terceros enlazados (por ejemplo WhatsApp, Calendly o Trustpilot).',
+        text: 'El titular no responde de los daños causados por un uso indebido de la web ni de los contenidos de sitios de terceros enlazados (por ejemplo WhatsApp, HubSpot, Stripe o Trustpilot).',
       },
       { type: 'h2', text: 'Legislación y jurisdicción' },
       {
@@ -104,14 +102,14 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: '2. Servicio que se contrata' },
       {
         type: 'p',
-        text: 'A través de la web se reserva y paga una consulta jurídica de 30 minutos sobre extranjería o nacionalidad, por videollamada, teléfono o de forma presencial. La consulta no incluye la tramitación de expedientes; si se necesita, se enviará un presupuesto por separado (hoja de encargo).',
+        text: 'A través de la web se reserva y paga una consulta jurídica de 30 minutos sobre extranjería o nacionalidad, por videollamada. La consulta no incluye la tramitación de expedientes; si se necesita, se enviará un presupuesto por separado (hoja de encargo).',
       },
       { type: 'h2', text: '3. Precio y pago' },
       {
         type: 'ul',
         items: [
-          'Precio de la consulta: 75 € + 21 % de IVA (15,75 €), **total 90,75 €**.',
-          'El pago se hace con tarjeta en el momento de la reserva, a través de la pasarela segura de BBVA (Redsys). El despacho no ve ni guarda los datos de la tarjeta.',
+          'Precio de la consulta: **100 €, IVA incluido** (82,64 € + 17,36 € de IVA al 21 %).',
+          'El pago se hace con tarjeta o Google Pay en el momento de la reserva, a través de HubSpot y Stripe. El despacho no ve ni guarda los datos de la tarjeta.',
           'Tras el pago recibirás por email la confirmación de la cita y la factura.',
         ],
       },
@@ -119,7 +117,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       {
         type: 'ul',
         items: [
-          `Puedes cambiar o cancelar la cita gratis hasta 24 horas antes, desde el enlace del email de confirmación o escribiendo a ${email}.`,
+          `Puedes cambiar o cancelar la cita gratis hasta 24 horas antes, escribiendo a ${email} o llamando al ${C.phone}.`,
           'Si cancelas con al menos 24 horas de antelación, te devolvemos el 100 % del importe.',
           'Si cancelas con menos antelación o no te presentas, no habrá devolución, aunque podremos ofrecerte un cambio de fecha si hay causa justificada.',
           'Si el despacho tiene que cancelar la cita, te ofreceremos otra fecha o la devolución completa, a tu elección.',
@@ -128,7 +126,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: '5. Devoluciones' },
       {
         type: 'p',
-        text: 'Las devoluciones se hacen en la misma tarjeta usada para pagar, en un máximo de 14 días naturales desde que se acepta la cancelación. El plazo en que aparece el dinero en tu cuenta depende de tu banco.',
+        text: 'Las devoluciones se hacen en el mismo medio de pago que usaste, en un máximo de 14 días naturales desde que se acepta la cancelación. El plazo en que aparece el dinero en tu cuenta depende de tu banco.',
       },
       { type: 'h2', text: '6. Derecho de desistimiento' },
       {
@@ -176,9 +174,15 @@ export const docs: Record<LegalSlug, LegalDoc> = {
           ],
           [
             'Gestionar la reserva y el pago de la consulta',
-            'Nombre, email, teléfono, datos de la cita, justificante de pago',
+            'Nombre, email, comentarios que añadas, datos de la cita, justificante de pago',
             'Ejecución del contrato (art. 6.1.b)',
             'Mientras dure la relación y los plazos legales',
+          ],
+          [
+            'Guardar la prueba de las condiciones que aceptas al reservar',
+            'Email, fecha y hora, textos aceptados, idioma, página, dirección IP y navegador',
+            'Obligación legal (art. 6.1.c) e interés legítimo en acreditar la aceptación (art. 6.1.f)',
+            '5 años, por posibles reclamaciones',
           ],
           [
             'Prestar el servicio jurídico',
@@ -209,13 +213,13 @@ export const docs: Record<LegalSlug, LegalDoc> = {
         type: 'ul',
         items: [
           'Administraciones públicas (Oficinas de Extranjería, Ministerio de Justicia, consulados) cuando sea necesario para tu trámite.',
-          'Proveedores que nos ayudan, con contrato de encargado del tratamiento: alojamiento web (Vercel Inc.), envío de los mensajes del formulario de contacto (Resend), Calendly (reservas), BBVA/Redsys (pagos), Google (correo), WhatsApp/Meta (mensajería) y asesoría contable.',
+          'Proveedores que nos ayudan, con contrato de encargado del tratamiento: alojamiento web (Vercel Inc.), envío de los correos de la web (Resend), contenidos de la web y registro de aceptaciones (Sanity), HubSpot (reservas y gestión de clientes), Stripe (pagos), Google (correo, calendario y videollamadas), WhatsApp/Meta (mensajería) y asesoría contable.',
           'Solo si aceptas las cookies correspondientes: Google (Google Analytics y Google Tag Manager, analítica), Meta (Meta Pixel, publicidad) y LinkedIn (LinkedIn Insight Tag, publicidad).',
         ],
       },
       {
         type: 'p',
-        text: 'Algunos de estos proveedores (Vercel, Resend, Calendly, Google, Meta y LinkedIn) pueden tratar datos en EE. UU., amparados por el Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo de la Comisión Europea.',
+        text: 'Algunos de estos proveedores (Vercel, Resend, Sanity, HubSpot, Stripe, Google, Meta y LinkedIn) pueden tratar datos en EE. UU., amparados por el Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo de la Comisión Europea.',
       },
       { type: 'h2', text: 'Tus derechos' },
       {
@@ -258,7 +262,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: 'Transferencias internacionales' },
       {
         type: 'p',
-        text: 'Algunos proveedores (Google, Meta, LinkedIn, Calendly) pueden tratar datos en EE. UU. Más información en nuestra [Política de privacidad](/politica-de-privacidad).',
+        text: 'Algunos proveedores (Google, Meta, LinkedIn) pueden tratar datos en EE. UU. Más información en nuestra [Política de privacidad](/politica-de-privacidad).',
       },
     ],
   },
