@@ -250,7 +250,7 @@ export default defineType({
       name: 'bookingBadges',
       title: 'Etiquetas bajo el texto',
       description:
-        'Ejemplo: 30 minutos',
+        'Ejemplo: 60 minutos',
       type: 'array',
       of: [defineArrayMember({ type: 'localeString' })],
       group: 'booking',

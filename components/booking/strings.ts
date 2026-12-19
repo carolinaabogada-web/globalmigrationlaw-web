@@ -36,15 +36,15 @@ export const BOOKING_STRINGS: Record<Locale, BookingStrings> = {
     navLabel: 'Reservar consulta',
     metaTitle: 'Reserva tu consulta | Global Migration Law',
     metaDescription:
-      'Consulta jurídica de 30 minutos por videollamada sobre extranjería o nacionalidad con la abogada Carolina Díaz Calderón. 100 € (IVA incluido), pago seguro online.',
+      'Consulta jurídica de 60 minutos por videollamada sobre extranjería o nacionalidad con la abogada Carolina Díaz Calderón. 100 € (IVA incluido), pago seguro online.',
     kicker: 'Consulta online',
     title: 'Reserva tu consulta',
     intro:
-      'Una consulta jurídica de 30 minutos por videollamada sobre extranjería o nacionalidad, con información clara y trato cercano.',
-    badges: ['30 minutos', 'Videollamada por Google Meet', 'En español o inglés'],
+      'Una consulta jurídica de 60 minutos por videollamada sobre extranjería o nacionalidad, con información clara y trato cercano.',
+    badges: ['60 minutos', 'Videollamada por Google Meet', 'En español o inglés'],
     summaryTitle: 'Qué incluye',
     summaryItems: [
-      '30 minutos con la abogada Carolina Díaz Calderón (ICAM 97778).',
+      '60 minutos con la abogada Carolina Díaz Calderón (ICAM 97778).',
       'Análisis de tu situación y de las opciones que tienes.',
       'Por videollamada: recibirás el enlace de Google Meet por email.',
       'Cambio o cancelación gratis hasta 24 horas antes.',
@@ -73,15 +73,15 @@ export const BOOKING_STRINGS: Record<Locale, BookingStrings> = {
     navLabel: 'Book a consultation',
     metaTitle: 'Book your consultation | Global Migration Law',
     metaDescription:
-      '30-minute legal consultation by video call on immigration or nationality with lawyer Carolina Díaz Calderón. €100 (VAT included), secure online payment.',
+      '60-minute legal consultation by video call on immigration or nationality with lawyer Carolina Díaz Calderón. €100 (VAT included), secure online payment.',
     kicker: 'Online consultation',
     title: 'Book your consultation',
     intro:
-      'A 30-minute legal consultation by video call on immigration or nationality, with clear information and close attention.',
-    badges: ['30 minutes', 'Google Meet video call', 'In Spanish or English'],
+      'A 60-minute legal consultation by video call on immigration or nationality, with clear information and close attention.',
+    badges: ['60 minutes', 'Google Meet video call', 'In Spanish or English'],
     summaryTitle: 'What’s included',
     summaryItems: [
-      '30 minutes with lawyer Carolina Díaz Calderón (ICAM 97778).',
+      '60 minutes with lawyer Carolina Díaz Calderón (ICAM 97778).',
       'A review of your situation and the options available to you.',
       'By video call: you’ll receive the Google Meet link by email.',
       'Free rescheduling or cancellation up to 24 hours before.',
@@ -110,15 +110,15 @@ export const BOOKING_STRINGS: Record<Locale, BookingStrings> = {
     navLabel: 'احجز استشارة',
     metaTitle: 'احجز استشارتك | Global Migration Law',
     metaDescription:
-      'استشارة قانونية لمدة 30 دقيقة عبر مكالمة فيديو في شؤون الهجرة أو الجنسية مع المحامية كارولينا دياث كالديرون. 100 € (شاملة الضريبة)، دفع آمن عبر الإنترنت.',
+      'استشارة قانونية لمدة 60 دقيقة عبر مكالمة فيديو في شؤون الهجرة أو الجنسية مع المحامية كارولينا دياث كالديرون. 100 € (شاملة الضريبة)، دفع آمن عبر الإنترنت.',
     kicker: 'استشارة عبر الإنترنت',
     title: 'احجز استشارتك',
     intro:
-      'استشارة قانونية لمدة 30 دقيقة عبر مكالمة فيديو في شؤون الهجرة أو الجنسية، بمعلومات واضحة واهتمام شخصي.',
-    badges: ['30 دقيقة', 'مكالمة فيديو عبر Google Meet', 'بالإسبانية أو الإنجليزية'],
+      'استشارة قانونية لمدة 60 دقيقة عبر مكالمة فيديو في شؤون الهجرة أو الجنسية، بمعلومات واضحة واهتمام شخصي.',
+    badges: ['60 دقيقة', 'مكالمة فيديو عبر Google Meet', 'بالإسبانية أو الإنجليزية'],
     summaryTitle: 'ما تتضمنه',
     summaryItems: [
-      '30 دقيقة مع المحامية كارولينا دياث كالديرون (نقابة مدريد رقم 97778).',
+      '60 دقيقة مع المحامية كارولينا دياث كالديرون (نقابة مدريد رقم 97778).',
       'تحليل وضعك والخيارات المتاحة لك.',
       'عبر مكالمة فيديو: ستتلقى رابط Google Meet عبر البريد الإلكتروني.',
       'تغيير الموعد أو إلغاؤه مجاناً حتى 24 ساعة قبله.',

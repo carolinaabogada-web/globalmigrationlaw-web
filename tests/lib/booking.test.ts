@@ -13,7 +13,7 @@ describe('booking config', () => {
     expect(terms).toContain('82,64');
     expect(terms).toContain('17,36');
     expect(terms).toContain('24 horas');
-    expect(terms).toContain('30 minutos');
+    expect(terms).toContain('60 minutos');
   });
 
   it('points to the HubSpot page over https and to an internal path', () => {

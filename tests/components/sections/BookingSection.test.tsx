@@ -6,7 +6,7 @@ import { getBookingTexts } from '@/lib/bookingTexts';
 const texts = {
   ...getBookingTexts(null, 'es'),
   title: 'Reserva aquí',
-  badges: ['30 minutos', 'Google Meet'],
+  badges: ['60 minutos', 'Google Meet'],
   summaryItems: ['Punto uno', 'Punto dos'],
 };
 

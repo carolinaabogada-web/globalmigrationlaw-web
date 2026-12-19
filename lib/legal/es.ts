@@ -102,7 +102,7 @@ export const docs: Record<LegalSlug, LegalDoc> = {
       { type: 'h2', text: '2. Servicio que se contrata' },
       {
         type: 'p',
-        text: 'A través de la web se reserva y paga una consulta jurídica de 30 minutos sobre extranjería o nacionalidad, por videollamada. La consulta no incluye la tramitación de expedientes; si se necesita, se enviará un presupuesto por separado (hoja de encargo).',
+        text: 'A través de la web se reserva y paga una consulta jurídica de 60 minutos sobre extranjería o nacionalidad, por videollamada. La consulta no incluye la tramitación de expedientes; si se necesita, se enviará un presupuesto por separado (hoja de encargo).',
       },
       { type: 'h2', text: '3. Precio y pago' },
       {
