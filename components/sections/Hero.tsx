@@ -1,7 +1,10 @@
 import Image from "next/image";
+import type { Locale } from "@/i18n/routing";
+import { BookingLink } from "@/components/booking/BookingLink";
 import { Button } from "@/components/ui/Button";
 
 export function Hero({
+  locale,
   kicker,
   headline,
   subtitle,
@@ -11,6 +14,7 @@ export function Hero({
   waLink,
   credentials,
 }: {
+  locale: Locale;
   kicker?: string;
   headline?: string;
   subtitle?: string;
@@ -57,12 +61,17 @@ export function Hero({
             <p className="mb-8 max-w-[540px] text-lg leading-relaxed text-[#E7E4DA]">{subtitle}</p>
           ) : null}
 
-          <div className="mb-8 flex flex-wrap gap-4 md:mb-9">
+          <div className="mb-8 flex flex-wrap items-center gap-4 md:mb-9">
+            <BookingLink
+              locale={locale}
+              placement="hero"
+              className="inline-flex px-7 py-4 text-[15px] shadow-[0_12px_26px_rgba(0,0,0,0.3)]"
+            />
             {ctaPrimary ? (
               <Button
                 href={waLink}
                 external
-                variant="accent"
+                variant="outline"
                 trackEvent="whatsapp_click"
                 trackParams={{ ubicacion: 'hero' }}
               >
@@ -70,14 +79,14 @@ export function Hero({
               </Button>
             ) : null}
             {ctaSecondary ? (
-              <Button
+              <a
                 href="#especialidades"
-                variant="outline"
-                trackEvent="cta_click"
-                trackParams={{ cta: 'ver_especialidades', ubicacion: 'hero' }}
+                data-track-event="cta_click"
+                data-track-params={JSON.stringify({ cta: 'ver_especialidades', ubicacion: 'hero' })}
+                className="px-2 py-3 text-[15px] font-semibold text-bg underline decoration-white/50 underline-offset-4 hover:decoration-white"
               >
                 {ctaSecondary}
-              </Button>
+              </a>
             ) : null}
           </div>
 

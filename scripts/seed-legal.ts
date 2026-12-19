@@ -5,6 +5,7 @@
  * Usage:
  *   npm run seed:legal            # creates only the pages that don't exist yet
  *   npm run seed:legal -- --force # overwrites them (discards edits made in /studio)
+ *   npm run seed:legal -- --force terminos-y-condiciones # only that page
  *
  * Needs NEXT_PUBLIC_SANITY_PROJECT_ID and SANITY_API_WRITE_TOKEN in
  * .env.local, like scripts/seed.ts.
@@ -13,7 +14,7 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 import { createClient } from '@sanity/client';
 import { routing } from '../i18n/routing';
-import { LEGAL_SLUGS, LEGAL_UPDATED, getLegalDoc } from '../lib/legal';
+import { LEGAL_SLUGS, LEGAL_UPDATED, getLegalDoc, isLegalSlug } from '../lib/legal';
 import { docToPortableText } from '../lib/legal/portableText';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
@@ -22,6 +23,13 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
 const token = process.env.SANITY_API_WRITE_TOKEN;
 const force = process.argv.includes('--force');
+const requested = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
+const unknown = requested.filter((slug) => !isLegalSlug(slug));
+if (unknown.length) {
+  console.error(`Páginas desconocidas: ${unknown.join(', ')}. Opciones: ${LEGAL_SLUGS.join(', ')}.`);
+  process.exit(1);
+}
+const slugs = requested.length ? LEGAL_SLUGS.filter((slug) => requested.includes(slug)) : LEGAL_SLUGS;
 
 if (!projectId || !token) {
   console.error('Faltan NEXT_PUBLIC_SANITY_PROJECT_ID y/o SANITY_API_WRITE_TOKEN en .env.local.');
@@ -44,7 +52,7 @@ async function main() {
   console.log(
     `Subiendo páginas legales a ${projectId}/${dataset} (${force ? 'sobrescribiendo' : 'solo las que faltan'})…`,
   );
-  for (const slug of LEGAL_SLUGS) {
+  for (const slug of slugs) {
     const doc = {
       _id: `legal-${slug}`,
       _type: 'legalPage',
